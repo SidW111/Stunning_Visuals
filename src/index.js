@@ -11,16 +11,39 @@ const target = document.querySelector(".webgl");
 //scene
 const scene = new THREE.Scene();
 
+//Texture
+const textureLoader = new THREE.TextureLoader();
+const doorColorTexture = textureLoader.load("/textures/doors/color.jpg");
+const doorAlphaTexture = textureLoader.load("/textures/doors/alpha.jpg");
+
+const matcap = textureLoader.load('/textures/matcaps/1.png')
+matcap.colorSpace = THREE.SRGBColorSpace
+
+doorColorTexture.colorSpace = THREE.SRGBColorSpace;
+doorAlphaTexture.colorSpace = THREE.SRGBColorSpace;
 
 //object
-const material = new THREE.MeshBasicMaterial({ color: "red", wireframe: true });
-const sphereGeometry = new THREE.SphereGeometry(1, 16, 16);
+// const material = new THREE.MeshBasicMaterial({ });
+// material.map = doorColorTexture
+// material.transparent = true
+// material.alphaMap = doorAlphaTexture
+// material.side = THREE.DoubleSide 
+// material.color = new THREE.Color("blue");
+// material.wireframe = true;
+
+// const material = new THREE.MeshNormalMaterial()
+// // material.wireframe = true;
+// material.flatShading =true;
+const material = new THREE.MeshMatcapMaterial()
+material.matcap = matcap
+
+const sphereGeometry = new THREE.SphereGeometry(0.5, 16, 16);
 const sphere = new THREE.Mesh(sphereGeometry, material);
 sphere.position.x = -2;
 const planeGeometruy = new THREE.PlaneGeometry(1, 1, 4, 4);
 const plane = new THREE.Mesh(planeGeometruy, material);
 
-const TorusGeometry = new THREE.TorusGeometry(0.5);
+const TorusGeometry = new THREE.TorusGeometry(0.3, 0.2, 16, 32);
 const torus = new THREE.Mesh(TorusGeometry, material);
 torus.position.x = 2;
 
