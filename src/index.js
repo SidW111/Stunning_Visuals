@@ -11,12 +11,20 @@ const target = document.querySelector(".webgl");
 //scene
 const scene = new THREE.Scene();
 
-//object
-const geometry = new THREE.BoxGeometry(1, 1, 1);
-const material = new THREE.MeshBasicMaterial({ color: "red" });
-const box = new THREE.Mesh(geometry, material);
 
-scene.add(box);
+//object
+const material = new THREE.MeshBasicMaterial({ color: "red", wireframe: true });
+const sphereGeometry = new THREE.SphereGeometry(1, 16, 16);
+const sphere = new THREE.Mesh(sphereGeometry, material);
+sphere.position.x = -2;
+const planeGeometruy = new THREE.PlaneGeometry(1, 1, 4, 4);
+const plane = new THREE.Mesh(planeGeometruy, material);
+
+const TorusGeometry = new THREE.TorusGeometry(0.5);
+const torus = new THREE.Mesh(TorusGeometry, material);
+torus.position.x = 2;
+
+scene.add(sphere, plane, torus);
 
 //camera
 const camera = new THREE.PerspectiveCamera(75, aspectRatio);
@@ -50,7 +58,14 @@ window.addEventListener("resize", () => {
 const clock = new THREE.Clock();
 const tick = () => {
   const elapsedTime = clock.getElapsedTime();
-  box.rotation.z = elapsedTime;
+  plane.rotation.x = elapsedTime * 0.3;
+  sphere.rotation.x = elapsedTime * 0.3;
+  torus.rotation.x = elapsedTime * 0.3;
+
+  plane.rotation.y = elapsedTime * 0.3;
+  sphere.rotation.y = elapsedTime * 0.3;
+  torus.rotation.y = elapsedTime * 0.3;
+
   controls.update();
   renderer.render(scene, camera);
   requestAnimationFrame(tick);
