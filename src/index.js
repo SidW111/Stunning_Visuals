@@ -34,6 +34,8 @@ doorAlphaTexture.colorSpace = THREE.SRGBColorSpace;
 // const material = new THREE.MeshNormalMaterial()
 // // material.wireframe = true;
 // material.flatShading =true;
+// // const material = new THREE.MeshMatcapMaterial()
+// // material.matcap = matcap
 const material = new THREE.MeshMatcapMaterial()
 material.matcap = matcap
 
